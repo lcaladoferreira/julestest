@@ -1,0 +1,70 @@
+{
+  "name": "Global Data Job Alert Broadcast",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "supabase-job-webhook",
+        "options": {}
+      },
+      "name": "Supabase Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "operation": "select",
+        "schema": "public",
+        "table": "subscribers",
+        "filters": [
+          {
+            "column": "subscription_status",
+            "value": "active"
+          }
+        ]
+      },
+      "name": "Get Active Subscribers",
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{$node[\"Get Active Subscribers\"].json[\"telegram_id\"]}}",
+        "text": "=🚨 *New International Remote Job Found!* 🚨\n\n*Role:* {{$node[\"Supabase Webhook\"].json[\"record\"][\"job_title\"]}}\n*Company:* {{$node[\"Supabase Webhook\"].json[\"record\"][\"company_name\"]}}\n*Stack:* {{$node[\"Supabase Webhook\"].json[\"record\"][\"main_tech_stack\"]}}\n\n*Why you can apply:* \"{{$node[\"Supabase Webhook\"].json[\"record\"][\"eligibility_phrase\"]}}\"\n\n🔗 [Apply Here]({{$node[\"Supabase Webhook\"].json[\"record\"][\"direct_link\"]}})",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "name": "Broadcast Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [650, 300]
+    }
+  ],
+  "connections": {
+    "Supabase Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get Active Subscribers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Active Subscribers": {
+      "main": [
+        [
+          {
+            "node": "Broadcast Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

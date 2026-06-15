@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalDataAlerts | Exclusive International Remote Data Jobs</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+    <div class="max-w-4xl mx-auto px-6 py-20 text-center space-y-12">
+        <header class="space-y-4">
+            <h1 class="text-5xl font-extrabold tracking-tight sm:text-6xl text-indigo-600">
+                Stop Hunting. Start Receiving.
+            </h1>
+            <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                The only automated alert system that scans global job boards specifically for roles open to <strong>Brazil and LatAm</strong> candidates.
+            </p>
+        </header>
+
+        <div class="bg-white p-8 rounded-2xl shadow-xl border border-slate-200 space-y-6 max-w-md mx-auto">
+            <div class="text-left space-y-4">
+                <h2 class="text-2xl font-bold">Premium Alerts</h2>
+                <ul class="space-y-3 text-slate-600">
+                    <li class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Instant Telegram/Email Alerts
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Verified Global Eligibility
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Targeted: Data Eng, Scientist, Analyst
+                    </li>
+                </ul>
+                <div class="pt-4 border-t">
+                    <p class="text-4xl font-bold">$29<span class="text-lg font-normal text-slate-400">/mo</span></p>
+                </div>
+            </div>
+
+            <button id="checkout-button" class="w-full bg-indigo-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-indigo-700 transition transform hover:scale-[1.02] active:scale-[0.98]">
+                Subscribe & Get Alerts
+            </button>
+            <p class="text-xs text-slate-400">Secure checkout powered by Stripe</p>
+        </div>
+
+        <section class="grid sm:grid-cols-3 gap-8 text-left">
+            <div class="space-y-2">
+                <h3 class="font-bold text-indigo-600">Autonomous Filtering</h3>
+                <p class="text-sm text-slate-500">We discard any job requiring US residency or specific citizenship. You only see what you can apply for.</p>
+            </div>
+            <div class="space-y-2">
+                <h3 class="font-bold text-indigo-600">Tech Stack Scored</h3>
+                <p class="text-sm text-slate-500">Only top-tier roles requiring Cloud (AWS/GCP), Big Data (Spark), and Python/SQL are broadcasted.</p>
+            </div>
+            <div class="space-y-2">
+                <h3 class="font-bold text-indigo-600">B2B Contractor Ready</h3>
+                <p class="text-sm text-slate-500">We prioritize companies explicitly offering B2B contracts for international talent.</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const stripe = Stripe('YOUR_PUBLISHABLE_KEY');
+        const checkoutButton = document.getElementById('checkout-button');
+
+        checkoutButton.addEventListener('click', async () => {
+            // In a real implementation, this would call your backend/Supabase Edge function
+            // to create a Stripe Checkout Session
+            console.log("Redirecting to checkout...");
+            alert("This button would trigger the Stripe Checkout session in production.");
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  job-scraper:
+    build: .
+    container_name: international-job-scraper
+    env_file: .env
+    restart: unless-stopped
+
+  landing-page:
+    image: nginx:alpine
+    container_name: global-data-landing
+    ports:
+      - "8080:80"
+    volumes:
+      - ./landing:/usr/share/nginx/html
+    restart: unless-stopped
