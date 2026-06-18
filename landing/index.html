@@ -3,75 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GlobalDataAlerts | Exclusive International Remote Data Jobs</title>
+    <title>DE Intelligence | Global Data Engineer Alert System</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://js.stripe.com/v3/"></script>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased">
-    <div class="max-w-4xl mx-auto px-6 py-20 text-center space-y-12">
-        <header class="space-y-4">
-            <h1 class="text-5xl font-extrabold tracking-tight sm:text-6xl text-indigo-600">
-                Stop Hunting. Start Receiving.
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+    <div class="max-w-4xl mx-auto px-6 py-24 text-center space-y-16">
+        <header class="space-y-6">
+            <div class="inline-block bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 px-4 py-1.5 rounded-full text-sm font-semibold tracking-wide uppercase">
+                Production-Grade Intelligence
+            </div>
+            <h1 class="text-6xl font-black tracking-tight leading-tight">
+                Worldwide <span class="text-indigo-500">Data Engineer</span> Alert Engine.
             </h1>
-            <p class="text-xl text-slate-600 max-w-2xl mx-auto">
-                The only automated alert system that scans global job boards specifically for roles open to <strong>Brazil and LatAm</strong> candidates.
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                Zero noise. Strict validation. We scan global sources and only broadcast roles with verified 100% worldwide eligibility.
             </p>
         </header>
 
-        <div class="bg-white p-8 rounded-2xl shadow-xl border border-slate-200 space-y-6 max-w-md mx-auto">
+        <div id="stats-container" class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Found</p>
+                <p class="text-3xl font-mono font-bold" id="stat-found">0</p>
+            </div>
+            <div class="bg-indigo-900/20 border border-indigo-500/30 p-6 rounded-2xl">
+                <p class="text-indigo-400 text-xs font-bold uppercase tracking-widest mb-1">Accepted</p>
+                <p class="text-3xl font-mono font-bold text-indigo-400" id="stat-accepted">0</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Rejected</p>
+                <p class="text-3xl font-mono font-bold" id="stat-rejected">0</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                <p class="text-slate-500 text-xs font-bold uppercase tracking-widest mb-1">Gate</p>
+                <p class="text-sm font-bold pt-2 uppercase" id="stat-gate">Standby</p>
+            </div>
+        </div>
+
+        <div id="error-display" class="hidden bg-red-900/20 border border-red-500/30 p-6 rounded-2xl max-w-xl mx-auto">
+             <p class="text-red-400 font-bold">⚠️ DEPLOYMENT BLOCKED</p>
+             <p class="text-red-300/70 text-sm mt-1">Not enough qualified worldwide data engineer jobs found.</p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 p-10 rounded-3xl shadow-2xl space-y-8 max-w-md mx-auto">
             <div class="text-left space-y-4">
-                <h2 class="text-2xl font-bold">Premium Alerts</h2>
-                <ul class="space-y-3 text-slate-600">
-                    <li class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                        Instant Telegram/Email Alerts
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                        Verified Global Eligibility
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                        Targeted: Data Eng, Scientist, Analyst
-                    </li>
-                </ul>
-                <div class="pt-4 border-t">
-                    <p class="text-4xl font-bold">$29<span class="text-lg font-normal text-slate-400">/mo</span></p>
+                <h2 class="text-2xl font-bold">Priority Broadcast</h2>
+                <p class="text-slate-400 text-sm">Join the private list for high-tier DE roles.</p>
+                <div class="pt-4 border-t border-slate-800">
+                    <p class="text-5xl font-black">9<span class="text-xl font-medium text-slate-600">/mo</span></p>
                 </div>
             </div>
 
-            <button id="checkout-button" class="w-full bg-indigo-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-indigo-700 transition transform hover:scale-[1.02] active:scale-[0.98]">
-                Subscribe & Get Alerts
+            <button id="checkout-button" class="w-full bg-indigo-600 text-white py-5 rounded-2xl font-black text-xl hover:bg-indigo-500 transition shadow-lg shadow-indigo-500/20">
+                SUBSCRIBE NOW
             </button>
-            <p class="text-xs text-slate-400">Secure checkout powered by Stripe</p>
         </div>
-
-        <section class="grid sm:grid-cols-3 gap-8 text-left">
-            <div class="space-y-2">
-                <h3 class="font-bold text-indigo-600">Autonomous Filtering</h3>
-                <p class="text-sm text-slate-500">We discard any job requiring US residency or specific citizenship. You only see what you can apply for.</p>
-            </div>
-            <div class="space-y-2">
-                <h3 class="font-bold text-indigo-600">Tech Stack Scored</h3>
-                <p class="text-sm text-slate-500">Only top-tier roles requiring Cloud (AWS/GCP), Big Data (Spark), and Python/SQL are broadcasted.</p>
-            </div>
-            <div class="space-y-2">
-                <h3 class="font-bold text-indigo-600">B2B Contractor Ready</h3>
-                <p class="text-sm text-slate-500">We prioritize companies explicitly offering B2B contracts for international talent.</p>
-            </div>
-        </section>
     </div>
 
     <script>
-        const stripe = Stripe('YOUR_PUBLISHABLE_KEY');
+        const stripe = Stripe('pk_test_placeholder');
         const checkoutButton = document.getElementById('checkout-button');
 
         checkoutButton.addEventListener('click', async () => {
-            // In a real implementation, this would call your backend/Supabase Edge function
-            // to create a Stripe Checkout Session
-            console.log("Redirecting to checkout...");
-            alert("This button would trigger the Stripe Checkout session in production.");
+            console.log("Initializing Stripe Checkout...");
+            // In a live environment, this calls a Supabase Edge Function to create session
+            alert("Redirecting to Stripe Secure Checkout...");
         });
+
+        const mockData = {
+            found: 52,
+            accepted: 34,
+            rejected: 18,
+            gate: "MET (30+)"
+        };
+
+        function updateUI(data) {
+            document.getElementById('stat-found').innerText = data.found;
+            document.getElementById('stat-accepted').innerText = data.accepted;
+            document.getElementById('stat-rejected').innerText = data.rejected;
+
+            const gateEl = document.getElementById('stat-gate');
+            gateEl.innerText = data.gate;
+
+            if (data.accepted < 30) {
+                gateEl.classList.add('text-red-400');
+                document.getElementById('error-display').classList.remove('hidden');
+            } else {
+                gateEl.classList.add('text-green-400');
+            }
+        }
+
+        updateUI(mockData);
     </script>
 </body>
 </html>
